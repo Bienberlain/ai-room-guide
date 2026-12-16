@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>窗边书房 · 虚构案例</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#181916;background:#faf9f5;font-family:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif}
+main{width:min(88.55vw,132.8svh,1520px);margin:auto;padding-top:.75em;font-size:clamp(16px,min(1.85vw,2.78svh),30px)}
+header,nav,div{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1.5px solid;padding-bottom:.68em;margin-bottom:.96em;align-items:baseline}
+h1{margin:0;font-size:2.57em;letter-spacing:.04em;line-height:1.08}
+header span{font-weight:400}header i{margin:0 .85em;font-style:normal;font-weight:normal}
+img{display:block;width:100%;height:auto}
+nav{margin:.6em 0 1em}
+div{gap:1.35em}
+div+div:before{content:"";height:1.06em;border-left:1px solid;margin-left:1.65em}
+button{min-height:44px;color:inherit;cursor:pointer;font:inherit;font-weight:600;border:0;background:transparent;padding:.18em .1em}
+button:focus-visible{outline:2px solid #8c4d2e;outline-offset:4px}
+button:hover{color:#8c4d2e}
+button[aria-pressed]{border-bottom:3px solid transparent}
+button[aria-pressed=true]{border-bottom-color:currentColor}
+#plan{margin-left:auto}
+dialog{border:0;padding:0;background:#faf9f5;color:inherit;max-width:93vw}
+dialog::backdrop{background:#181916a8}
+dialog img{width:min(86vw,70svh);margin:auto}
+dialog form{text-align:center;font-size:18px;padding-bottom:.55em}
+#problem,#plan-problem{font:16px/1.6 sans-serif;color:#822c16}
+@media(max-width:690px),(orientation:portrait){
+ main{padding-top:7vw;width:92vw;font-size:clamp(16px,3.5vw,23px)}
+ h1{font-size:1.88em}header span{font-size:.86em}header i{margin:0 .45em}
+ nav{flex-wrap:wrap;row-gap:1.25em}div{gap:1.2em}div+div:before{margin-left:1.3em}
+ #plan{border-top:1px solid #c9c7be;width:100%;padding:.85em 0;text-align:right}
+}
+@media(max-height:540px) and (orientation:landscape){main{width:min(86vw,115svh);padding-top:.6em}h1{font-size:1.7em}div{gap:.75em}div+div:before{margin-left:.9em}}
+</style>
+<main>
+  <header><h1>窗边书房</h1><span>虚构案例<i>/</i>Blender</span></header>
+  <img id="photo" width="1600" height="900" alt="窗边书房，布置后，日间" src="./img/full-day.jpg">
+  <p id="problem" role="alert" hidden>图片未能载入，请检查 img 文件夹和文件名。</p>
+  <nav aria-label="书房对照">
+    <div role="group" aria-label="家具">
+      <button data-mode="full" aria-pressed="true">布置后</button>
+      <button data-mode="empty" aria-pressed="false">空房</button>
+    </div>
+    <div role="group" aria-label="光线">
+      <button data-mode="day" aria-pressed="true">日间</button>
+      <button data-mode="night" aria-pressed="false">夜晚</button>
+    </div>
+    <button id="plan" aria-haspopup="dialog">查看平面图 ↗</button>
+  </nav>
+</main>
+<dialog aria-label="布置后平面示意图">
+  <img src="./img/plan.svg" alt="虚构书房平面图，左侧窗，前墙门，桌椅居中，后墙有矮柜">
+  <p id="plan-problem" role="alert" hidden>平面图未载入，请检查 img/plan.svg。</p>
+  <form method="dialog"><button autofocus>返回书房</button></form>
+</dialog>
+<script>
+const photo = document.querySelector('#photo');
+const controls = document.querySelectorAll('[data-mode]');
+const dialog = document.querySelector('dialog');
+const problem = document.querySelector('#problem');
+const modes = {full:'布置后',empty:'空房',day:'日间',night:'夜晚'};
+function show() {
+  const key = location.hash.slice(1);
+  const frame = /^(full|empty)-(day|night)$/.test(key) ? key : 'full-day';
+  const state = frame.split('-');
+  controls.forEach(b => b.setAttribute('aria-pressed',String(state.includes(b.dataset.mode))));
+  photo.alt = '窗边书房，' + state.map(v => modes[v]).join('，');
+  photo.src = './img/' + frame + '.jpg';
+}
+photo.onerror = () => problem.hidden = false;
+photo.onload = () => problem.hidden = true;
+controls.forEach(b => b.onclick = () => {
+  const state = [...document.querySelectorAll('[aria-pressed=true]')].map(el => el.dataset.mode);
+  const mode = b.dataset.mode;
+  state[['full','empty'].includes(mode) ? 0 : 1] = mode;
+  location.hash = state.join('-');
+});
+const drawing = dialog.querySelector('img');
+const planError = document.querySelector('#plan-problem');
+drawing.onerror = () => planError.hidden = false;
+drawing.onload = () => planError.hidden = true;
+document.querySelector('#plan').onclick = () => {
+  if(drawing.complete && !drawing.naturalWidth) planError.hidden = false;
+  dialog.showModal();
+};
+window.addEventListener('hashchange',show);
+show();
+</script>
+</html>

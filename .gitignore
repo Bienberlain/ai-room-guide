@@ -1,0 +1,27 @@
+# 只发布审阅过的文件。新增文件时先核对，再逐条登记。
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/guide/
+!/guide/01-story.md
+!/guide/02-room.md
+!/guide/03-images.md
+!/guide/04-product.md
+!/guide/05-release.md
+!/guide/06-references.md
+!/guide/ai-day.webp
+!/model/
+!/model/room.py
+!/templates/
+!/templates/brief.md
+!/templates/prompts.md
+!/docs/
+!/docs/.nojekyll
+!/docs/index.html
+!/docs/img/
+!/docs/img/plan.svg
+!/docs/img/full-day.jpg
+!/docs/img/full-night.jpg
+!/docs/img/empty-day.jpg
+!/docs/img/empty-night.jpg

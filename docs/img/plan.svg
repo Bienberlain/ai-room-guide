@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-800 -800 5800 6400" width="870" height="960">
+<title>窗边书房 · 布置后平面示意（毫米）</title>
+<rect x="-800" y="-800" width="100%" height="100%" fill="#faf9f5"/>
+<g stroke="#393b35" fill="none" stroke-width="90">
+<path d="M0 3350 V4800 H2550 M3450 4800 H4200 V0 H0 V850"/>
+<path stroke-width="23" d="M-28 3350 V850 M28 3350 V850 M2550 4800 H3450"/>
+<path stroke-width="14" d="M0 -200 V-450 M4200 -200 V-450 M0 -320 H4200 M-200 0 H-450 M-200 4800 H-450 M-320 0 V4800"/>
+</g>
+<g stroke="#806040" stroke-width="12" fill="#e4c49d">
+<rect x="1040.0" y="1740.0" width="1820" height="760" rx="24"/>
+<rect x="2070" y="40" width="1840" height="410"/>
+<rect x="1580" y="2559" width="520" height="460" rx="90" fill="#aaaf86"/>
+</g>
+<g text-anchor="middle" font-family="sans-serif" font-size="155" fill="#2d342c">
+<text x="2100.0" y="-430">4200 mm</text>
+<text transform="translate(-425 2400.0) rotate(-90)">4800 mm</text>
+<text x="1950" y="2070">书桌</text>
+<text x="1950" y="2290">1820 × 760</text>
+<text x="2990" y="300">矮柜</text>
+<text x="180" y="2100.0">窗</text>
+<text x="3000.0" y="5055">门洞 900</text>
+<text x="2100.0" y="5430" font-size="137">布置后 · 仅示意位置 · 单位 mm</text>
+</g></svg>
